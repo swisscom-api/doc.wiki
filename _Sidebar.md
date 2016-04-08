@@ -18,5 +18,7 @@
                 * [Implicit](./oauth-implicit.html)
 * API DOC
     * <a href="https://cdn.rawgit.com/wiki/piotrpalach/docs-api/API_docs/oauth2.html" target="_blank">OAuth2</a> 
-    * <a href="https://cdn.rawgit.com/wiki/piotrpalach/docs-api/API_docs/messaging_sms_v1.html" target="_blank">Messaging SMS</a> 
+    * Messaging
+        * <a href="https://cdn.rawgit.com/wiki/piotrpalach/docs-api/API_docs/messaging_sms_v1.html" target="_blank">Messaging SMS</a>
+        * <a href="https://cdn.rawgit.com/wiki/piotrpalach/docs-api/API_docs/messaging_tokenvalidation_v1.html" target="_blank">Messaging Token Validation</a>
     
