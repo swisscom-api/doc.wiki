@@ -5,7 +5,7 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='overview'></a> What is Oauth?
+## <a id='overview'>What is Oauth?</a>
 
 OAuth 2.0 is an open standard for authorization and it provides client applications a 'secure delegated access' to server resources on behalf of a resource owner. OAuth essentially allows access tokens to be issued to third-party clients by an authorization server, with the approval of the resource owner, or end-user. The client uses the access token to access our protected APIs.
 More information you can read at <a href="http://oauth.net/2/" target="_blank">Oauth specification</a>.

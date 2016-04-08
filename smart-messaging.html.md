@@ -5,7 +5,7 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='overview'></a> Overview
+## <a id='overview'>Overview</a> 
 
 The SmartMessaging API provides different resources around the topic of mobile messaging.
 
@@ -17,9 +17,9 @@ Resource to send an SMS. It is also possible to receive a status notification.
 
 Simple resource to validate a phone number by token. To validate a number, a well specified SMS message with an included textual token will be sent to your customer's mobile. Now the customer is able to forward this token to your service (HTML from, Mail, Callcenter). After a quick validation by this resource, you can be sure that phone number belongs to your customer.
 
-## <a id='API'></a> API Resources
+## <a id='API'>API Resources</a> 
 
-### <a id='/messaging/v1/sms'></a> /messaging/v1/sms
+### <a id='/messaging/v1/sms'>/messaging/v1/sms</a> 
 
 #### POST
 

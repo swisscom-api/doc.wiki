@@ -7,7 +7,7 @@
     * [What is REST](./rest-overview.html)
     * Authentication
         * Client Id
-            * Overview
+            * [Overview](./clientid-overview.html)
             * Where can I find my ClientId? 
         * OAuth 2
             * [Overview](./oauth-overview.html)

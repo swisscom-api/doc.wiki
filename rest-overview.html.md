@@ -5,7 +5,7 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='what-is-rest'></a> What is REST?
+## <a id='what-is-rest'>What is REST?</a> 
 
 REST stands for **RE**presentational **S**tate **T**ransfer, which describes the architectural style of using HTTP to make remote procedure calls. Instead of using a heavy RPC mechanisms such as XML-RPC or SOAP, a REST web API uses the design of the HTTP protocol to define the remote methods.
 

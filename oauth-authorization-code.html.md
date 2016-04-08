@@ -5,7 +5,7 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='overview'></a> OAuth Authorization Code
+## <a id='overview'>OAuth Authorization Code</a> 
 
 <p class="note">
   <strong>Note</strong>: The Swisscom OAuth is only usable if it is approved and granted by the API team - contact us via the <a href="https://developer.swisscom.com/support" target="_blank">contact form</a>.

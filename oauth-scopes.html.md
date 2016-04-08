@@ -5,7 +5,7 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='overview'></a> What are scopes?
+## <a id='overview'>What are scopes?</a> 
 
 APIs can be protected by OAuth access tokens. Every request to such API must contain a valid access token in the header, like this:
 
