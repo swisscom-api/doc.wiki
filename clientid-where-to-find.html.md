@@ -15,4 +15,4 @@ Under Environment Tab of App you can find the clientId/secret_id.
 
 ![App Environment Client Id](img/client_id_org_spaces.png)
 
-Based on the authorization type in order to use Swisscom API you need only clientId or both clientId and secret_id for Oauth2 Authorization **[OAuth Scopes](./oauth-scopes.html)**. 
+Based on the authorization type in order to use Swisscom API you need only clientId or both clientId and secret_id for Oauth2 Authorization **[OAuth Overview](./oauth-overview.html)**. 

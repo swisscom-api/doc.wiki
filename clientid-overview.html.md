@@ -9,7 +9,7 @@ owner: API
 
 Client Id provides a simple authentication mechanism for application. Each registered developer has their own clientId which can be used for APIs supporting this kind of authentication.
 <p class="note">
-   <strong>Note</strong>More advanced authentication mechanism is Oauth. See more: **[OAuth Overview](./oauth-overview.html)**
+   <strong>Note</strong>: More advanced authentication mechanism is Oauth. See more: **[OAuth Overview](./oauth-overview.html)**
  </p>
 
 <p class="note">
