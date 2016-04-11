@@ -8,7 +8,7 @@
     * Authentication
         * Client Id
             * [Overview](./clientid-overview.html)
-            * [Where can i find clientID](./clientid-where-to-find)
+            * [Where can i find clientId](./clientid-where-to-find.html)
         * OAuth 2
             * [Overview](./oauth-overview.html)
             * [Scopes] (./oauth-scopes.html)
