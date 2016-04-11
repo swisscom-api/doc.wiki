@@ -7,7 +7,7 @@ owner: API
 
 ## <a id='overview'>Where can i find clientID</a> 
 
-After successful registration on <a href="https://developer.swisscom.com/" target="_blank">Swisscom Developer Portal</a> under ORGS/SPACES you can find the list of applications and associated with them client ids/secret_id_.
+After successful registration on <a href="https://developer.swisscom.com/" target="_blank">Swisscom Developer Portal</a> under ORGS/SPACES you can find the list of applications and associated with them client ids/secret_id.
 
 ![Developer Console ORGS/SPACES](img/developer_console_orgs_spaces.png)
 
