@@ -22,5 +22,5 @@
         * <a href="https://cdn.rawgit.com/wiki/swisscom-api/doc/API_docs/messaging/messaging_sms_v1.html" target="_blank">Messaging SMS</a>
         * <a href="https://cdn.rawgit.com/wiki/swisscom-api/doc/API_docs/messaging/messaging_tokenvalidation_v1.html" target="_blank">Messaging Token Validation</a>
     * Voice
-        * <a href="https://cdn.rawgit.com/wiki/swisscom-api/doc/API_docs/messaging/voice_voip_v1.html" target="_blank">Voice VoIP</a>
+        * <a href="https://cdn.rawgit.com/wiki/swisscom-api/doc/API_docs/voice/voice_voip_v1.html" target="_blank">Voice VoIP</a>
     
