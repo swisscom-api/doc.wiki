@@ -9,4 +9,4 @@ The Voice Suite API contains a set of APIs that helps us to obtain information o
 
 ### Voice Examples 
 
-1. [Voice VoIP Examples](examples/voice/voip/voice_voip_v1.md)
+1. <a href="https://github.com/swisscom-api/doc/blob/master/examples/voice/voip/voice_voip_v1.md" target="_blank">Voice VoIP Examples</a>
