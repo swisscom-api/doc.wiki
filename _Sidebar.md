@@ -2,7 +2,9 @@
 
 * Product Overview
     * Smart SMS
-        * [Description](./smart-messaging.html)
+        * [Smart SMS Description](./smart-messaging.html)
+    * Voice Suite
+        * [Voice SuiteDescription](./voice-suite.html)
 * Guides
     * [What is REST](./rest-overview.html)
     * Authentication
