@@ -139,7 +139,7 @@ Get Status information for an SMS
 
 [401](#401), [403](#403), [404](#404), [405](#405), [500](#500), [503](#503)
 
-### <a id='/messaging/v1/tokenvalidation'></a> /messaging/v1/tokenvalidation
+### <a name="post_tokenvalidation" id='/messaging/v1/tokenvalidation'></a> /messaging/v1/tokenvalidation
 
 #### POST
 
@@ -218,7 +218,7 @@ no content
 
 [400](#400), [401](#401), [403](#403), [404](#404), [405](#405), [406](#406), [429](#429), [500](#500), [503](#503)
 
-### <a id='/messaging/v1/tokenvalidation/{msisdn}/{token}'></a> /messaging/v1/tokenvalidation/{msisdn}/{token}
+### <a name='get_tokenvalidation' id='/messaging/v1/tokenvalidation/{msisdn}/{token}'></a> /messaging/v1/tokenvalidation/{msisdn}/{token}
 
 #### GET
 
