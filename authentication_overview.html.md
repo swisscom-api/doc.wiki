@@ -18,7 +18,7 @@ In a nutshell, here's how the scenarios compare.
 | OAuth: implicit            | Yes         | Yes              | Low      | Medium     | B2C              |
 | OAuth: authorization code  | Yes         | Yes              | High     | Complex    | B2B2C            |
 
-Which of these methods apply for your specific API, is determined by the API and how we've configured your application's access.
+Which of these methods apply for your specific API, is determined by the API and [how we've configured your application's access](./onboarding.html).
 
 
 ### Further reading
