@@ -13,7 +13,6 @@ Starting from here, we provide you with links to the following information.
     * [Methods of authentication](./authentication_overview.html)
       * [Using Client ID](./clientid-overview.html)
       * [Using OAuth v2](./oauth-overview.html)
-            * [Scopes](./oauth-scopes.html)
 * API DOC
     * <a href="https://rawgit.com/wiki/swisscom-api/doc/API_docs/oauth2.html" target="_blank">OAuth2</a> 
     * Messaging
