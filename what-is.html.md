@@ -35,6 +35,7 @@ cUrl is a very mighty tool with many switches, but here are some of the more pro
 | -u      | Specify a basic auth username:password   |
 
 The following headers (-H) are usually needed.
+
 | Header        | Standard value                                                                   |
 | ------------- | -------------------------------------------------------------------------------- |
 | Accept        | For GET's: application/json                                                      |
