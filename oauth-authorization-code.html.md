@@ -145,7 +145,10 @@ $response = curl_exec($ch);
 
 // Parse the JSON response, distill the access token and put it on the session
 $_SESSION["access_token"] = json_decode($response, true)["access_token"];
+
 </pre>
+
+The access_token is all you need going forward.
 
 #### 6) Now you are ready to call an API that needs an OAuth Token
 
