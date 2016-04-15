@@ -5,7 +5,7 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='overview'>What are scopes?</a> 
+## <a id='overview'></a>What are scopes?
 
 APIs can be protected by OAuth access tokens. Every request to such API must contain a valid access token in the header, like this:
 
@@ -16,7 +16,7 @@ Each access token has an associated set of scopes. Each scope represents a permi
 
 OAuth scopes let you define which parts of user data your app needs to access. As an app developer, you can specify your desired scopes in the initial OAuth authorization request. When a user is responding to your OAuth request, the requested scopes will be displayed to them when they are asked to approve your request.
 
-## Types of scopes
+### Types of scopes
 
 Currently there are only two classes of action:
 
@@ -30,7 +30,7 @@ Examples of scopes for the swisscom APIs are:
 * read-voip-callforwardings
 * write-voip-callforwardings
 
-## How to use scopes?
+### How to use scopes?
 
 During the initial OAuth authorization request process, you can specify desired scopes separated by space: ```scope=write-voip-callforwardings%20read-voip-callforwardings```
 
