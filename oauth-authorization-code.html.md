@@ -121,7 +121,7 @@ The redirect URL must be a fully qualified URL to a resource (e.g. page) that yo
 ##### b) Catch the returning user
 The user will then be sent to the login screen and consent page as shown above. Your application will not see any of this, until the user returns to your site with the redirect URL that you provided under your login button.
 
-http://localhost/getToken.php?code=...&scope=.....
+`http://localhost/getToken.php?code=...&scope=.....`
 
 If you have a critical dependency on the information for which you need the user's consent, then you may want to store the value of the "&scope=" parameter at this point.
 
