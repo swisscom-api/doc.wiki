@@ -16,4 +16,32 @@ In order to get started, you must obtain credentials - either by [contacting us 
 
 ### Calling an API
 
-The simplest way to call an API, is by using curl.
+The simplest way to call an API, is by using [cURL](https://curl.haxx.se) in the command line. If you have not already installed cURL, use the [cURL Download Wizard](https://curl.haxx.se/dlwiz/?type=bin) to get the correct binary.
+
+Basic syntax:
+`curl <switches> <fullyQualifiedUrl>`
+
+cUrl is a very mighty tool with many switches, but here are some of the more prominent options we use in our tutorials:
+
+| Switch  | Description                              |
+| ------  | ---------------------------------------- |
+| -i      | Include http headers                     |
+| -k      | Tolerance towards SSL certificates       |
+| -v, -vv | To produce verbose output                |
+| -H      | Headers, see below                       |
+| -X      | HTTP request method, see [RESTful APIs](./rest-overview.html) |
+| -d      | Include a body (POST, PATCH)             |
+| -x      | Use a proxy (proxy:port)                 |
+| -u      | Specify a basic auth username:password   |
+
+The following headers (-H) are usually needed.
+| Header        | Standard value                                                                   |
+| ------------- | -------------------------------------------------------------------------------- |
+| Accept        | For GET's: application/json                                                      |
+| Content-type  | For POST and PUT: application/json; charset=utf-8                                |
+| Authorization | Also see [our tutorial on OAuth](./oauth-overview.html) regarding Bearer tokens  |
+| client_id     | Also see [our tutorial on Client ID](./clientid-overview.html) authentication    |
+
+
+So for example:
+`curl -i -H "client_id: pYUbhlSPI957rdeFWH4iwLZENoKuVGR3" https://api.swisscom.com/misc/v1/shops/openinghours`
