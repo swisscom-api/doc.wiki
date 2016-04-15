@@ -19,7 +19,7 @@ Simple resource to validate a phone number by token. To validate a number, a wel
 
 ## <a id='API'>API Resources</a> 
 
-### <a id='/messaging/v1/sms'>/messaging/v1/sms</a> 
+### <a name="post_sms" id='/messaging/v1/sms'>/messaging/v1/sms</a> 
 
 #### POST
 
