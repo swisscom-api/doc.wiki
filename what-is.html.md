@@ -1,6 +1,6 @@
 ## What, why, how
 
-Swisscom's APIs serve a broad audience of developers looking to integrate our services. We see our APIs as a new and high-potential way to enable products and customer experience also outside of our immediate domain.
+Swisscom's APIs serve a broad audience of developers looking to integrate our services. We see our APIs as a new and high-potential way to carry our value-add to products and services that're created by developers around the world.
 
 Our APIs are all based on [RESFTful](./rest-overview.html) services:
 `https://api.swisscom.com/CLUSTER/VERSION/RESOURCEPATH`
