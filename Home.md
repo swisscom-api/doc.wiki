@@ -8,12 +8,16 @@ Starting from here, we provide you with links to the following information.
     * [Smart SMS Description](./smart-messaging.html)
     * [Voice VoIP Suite Description](./voice-suite.html)
 * Guides and Tutorials
-    * [How do I get access to your APIs](./onboarding.html)
+    * [The what, why and how on Swisscom's RESTful APIs](./what-is.html) 
     * [What is REST](./rest-overview.html)
+    * [How do I get access to your APIs](./onboarding.html)
     * [Methods of authentication](./authentication_overview.html)
       * [Using Client ID](./clientid-overview.html)
       * [Using OAuth v2](./oauth-overview.html)
-* API DOC
+<br>
+<br>
+<br>
+* API specifications (external)
     * <a href="https://rawgit.com/wiki/swisscom-api/doc/API_docs/oauth2.html" target="_blank">OAuth2</a> 
     * Messaging
         * <a href="https://rawgit.com/wiki/swisscom-api/doc/API_docs/messaging/messaging_sms_v1.html" target="_blank">Messaging SMS</a>
