@@ -59,6 +59,6 @@ The expire time, the scopes and the language are appended in the URL next to the
 
 As example: Voice Voip Numbers as a curl call
 
-<pre class="terminal>
+```
 curl -ik  -H "Authorization: Bearer jadskefdfjhksdf342eqbelDTubjFF5DrJ" -X GET "https://api.swisscom.com/voice/v1/voip/me/numbers"
-</pre>
+```
