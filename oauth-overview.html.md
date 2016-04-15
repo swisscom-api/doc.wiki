@@ -160,6 +160,5 @@ Used for revoking an access token.
 * **GET** *(secured)*: Used for revoking an access token.
 
 
-[HTML version](./html/oauth2.html)
+[Oauth API Documentation - HTML version](https://rawgit.com/wiki/swisscom-api/doc/API_docs/oauth2.html)
 
-[HTML version2](http://htmlpreview.github.com/?https://raw.githubusercontent.com/wiki/piotrpalach/docs-api/oauth2.html)
