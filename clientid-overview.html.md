@@ -5,39 +5,79 @@ owner: API
 
 <strong><%= modified_date %></strong>
 
-## <a id='overview'>Client Id Overview</a> 
+## <a id='overview'>Authenticating API calls with client_id, an overview</a> 
 
-Client Id provides a simple authentication mechanism for application. Each registered developer has their own clientId which can be used for APIs supporting this kind of authentication.
-<p class="note">
-   <strong>Note</strong>: More advanced authentication mechanism is Oauth. See more: **[OAuth Overview](./oauth-overview.html)**
- </p>
+The client id is a unique key that is assigned to each client of Swisscom's APIs during the [onboarding process](./onboarding). A selected number of APIs will accept this key as sufficient proof of identity for the authentication process.
 
 <p class="note">
   <strong>Note</strong>: Client Id has many different synonymous: 'API keys', 'apiKey', 'app keys', and 'consumer keys'.
 </p>
  
-## <a id='overview'>Use Case</a>
-
-It is used when the identity of the end user is not important. In this sense, it is similar to using ApiKey/client_id only. A possible use case is employing client credentials with a scope that allows only public information to be read, while using other methods to enable more powerful scopes.
-
-## <a id='overview'>Benefit</a>
-For the developer is that the easiest way to access an API, since there is no token involved. So it's basically fire and forget.
+## Benefit: simplicity
+APIs that accept client id for authentication, only look for a HTTP request header or querystring parameter ```client_id:xxxxx```. For the developer that's the easiest way to access an API since you don't need to first obtain a token before you can call an API. It's basically fire and forget.
  
-## <a id='overview'>Disadvantages</a>
- 
-There are no scopes as we have for oauth2 **[OAuth Scopes](./oauth-scopes.html)** , so the client_id has permissions to do everything, violating the principle of least privilege.
-The client_id has to be written somewhere in the App source code, so it's only secure for server-to-server communication (should not be used in a mobile/installed/browser app).
+## Disadvantage: compromises in security
+This simplicity comes at a price.
 
-## <a id='overview'>Using ApiKey / client_id</a>
- 
-The Developer provides his Client Id in his api call. The secures way is to have the client Id in the header. But sometimes, it has to be a query parameter in the URL. That is necessary, when you are doing a redirection, since during a redirection, the header parameters are not forwarded (but it's less secure). The header fieldname or the query string fieldname has to be client_id.
+- The client id can easily be compromised and since it is static, a lot of damage can be done before you notice. Effectively, Swisscom assumes that anyone could hijack your client id and it's the next best thing to anonymous.
 
-ApiKey are only used, when we don't need to know the End User. E.g. tokenvalidation where we send a sms with a token to the end user phones to verify, if he has the phone. Or for B2B, partners or internal usage, where we have a special relationship and grant them access for all of our customers.
- 
-For each registered developer on the <a href="https://developer.swisscom.com/" target="_blank">Swisscom Developer Portal</a> a clientId and secretId are generated. Client Id can be used directly as a authentication mechanism for APIs supporting this kind of authentication.
- 
-Client Id is the simplest form of app-based security that can be configured for an API.  
+- We cannot fine-tune your privileges on the API since there are no scopes like we have for **[OAuth scopes](./oauth-scopes.html)**. It's a binary privilege and once you have access you can do everything, violating the principle of least privilege.
 
+- The client id has to be written somewhere in the App source code, so it's only halfway secure for server-to-server communication. Client id authentication in a mobile app, desktop software or browser application with Javascript (ajax) means, the client id is completely out in the public and no longer a secret.
+
+## Use cases
+
+All this means that Client ID authentication is suited only for a handful of APIs where the following conditions are met.
+
+1. No confidential information is involved, and particularly: no identifiable end-customer is involved
+3. Misuse of a compromised client id has no cost impacts and/or the API client is very much aware of the sensitivity of the client id. 
+
+Examples are weather data, market information, public statements and other information that anyone has access to. Swisscom just want to know, who uses our APIs.
+
+The immediate "competitor" of client id authentication is [OAuth v2 Client Credentials](./oauth-client-credentials.html). It offers the same server-to-server communication, with the added benefit that the token is routinely replaced at a given interval, using a client secret that is NOT out in the public. Hence, a compromised token can only do damage until you obtain a new one.
+
+
+
+## Using client id
+ 
+The Developer provides the client id in the HTTP request, either as a request header or a query parameter in the URL. Note the exact naming of the parameter.
+
+- Header:<br/> 
+    <pre>GET /misc/v1/shops/openinghours
+    client_id: Q1H7lNJTEtBaWKb8k5cy4UrFPv03mnYC</pre>
+
+- Querystring: <br/>
+    <pre>GET /misc/v1/shops/openinghours?client_id=IVR89mLQOkG7PyA6Kpn5xjBZdreSbsYF</pre>
+
+for example in a [cUrl](./using.html) command, you would write:
+```curl -H "client_id:4HP1hgSwd6Iv9xpE7MClyWKsuf532oae" https://api.swisscom.com/misc/v1/shops/openinghours```
+```curl https://api.swisscom.com/misc/v1/shops/openinghours?client_id=WbGN21jg5tY8RsF0XfTwydCkOuDBpEPS```
+
+or a little more elaborate in a POST:
 ```
 curl -ik -H "Content-Type: application/json" -H "Accept: application/json" -X POST "https://api.swisscom.com/messaging/v1/sms" -d "{\"to\": \"%MOBILE_NUMBER_TO%_\", \"text\": \"%SMS_MESSAGE%_" }" -H "client_id:%CLIENT_ID%"
 ```
+
+## Troubleshooting
+
+### I don't have a client id, where do I get one?
+There are two options.
+
+- You can find the API as a service in the Swisscom Application Cloud. Follow the tutorial "[Where can i find clientId](./clientid-where-to-find.html)" to learn more.
+- You can [contact us](./onboarding.html) for all other APIs while we're working to get those services onto the application cloud.
+
+### Your API does not allow client id authentication
+In fact, the majority of our APIs doesn't support client id authentication, for the reasons mentioned earlier. The documentation of each API will tell you, which is which. Just [contact us](./onboarding.html) to get an equivalent OAuth v2 method of accessing the API. 
+
+### My client id is apparently unknown/missing or not authorised
+You get a 401 response as follows. 
+<pre>
+{
+  "status": "401",
+  "code": "INVALID_AUTHENTICATION_CREDENTIALS",
+  "message": "Authentication credentials missing or incorrect. Check that you are using the correct authentication method and that you have permission to the given resource and your app key is approved."
+}
+</pre>
+
+First check that you have the correct client id and that it is activated (Swisscom application cloud: status "approved")
+[Contact us](./onboarding.html) to get a valid and approved client id and/or add the necessary authorization.
