@@ -1,23 +1,19 @@
-## <a id='toc'>RESTful API Services</a> 
+## <a id='toc'>Swisscom RESTful API Services</a> 
 
-* Product Overview
-    * Smart SMS
-        * [Smart SMS Description](./smart-messaging.html)
-    * Voice Suite
-        * [Voice Suite Description](./voice-suite.html)
-* Guides
+Welcome to the documentation of the Swisscom RESTful API services for Messaging and Voice.
+
+Starting from here, we provide you with links to the following information.
+
+* Product Overviews
+    * [Smart SMS Description](./smart-messaging.html)
+    * [Voice VoIP Suite Description](./voice-suite.html)
+* Guides and Tutorials
+    * [How do I get access to your APIs](./onboarding.html)
     * [What is REST](./rest-overview.html)
-    * Authentication
-        * Client Id
-            * [Overview](./clientid-overview.html)
-            * [Where can i find clientId](./clientid-where-to-find.html)
-        * OAuth 2
-            * [Overview](./oauth-overview.html)
-            * [Scopes] (./oauth-scopes.html)
-            * Grants
-                * [Authorization Code](./oauth-authorization-code.html)
-                * [Client Credentials](./oauth-client-credentials.html)
-                * [Implicit](./oauth-implicit.html)
+    * [Methods of authentication](./authentication_overview.html)
+      * [Using Client ID](./clientid-overview.html)
+      * [Using OAuth v2](./oauth-overview.html)
+            * [Scopes](./oauth-scopes.html)
 * API DOC
     * <a href="https://rawgit.com/wiki/swisscom-api/doc/API_docs/oauth2.html" target="_blank">OAuth2</a> 
     * Messaging
