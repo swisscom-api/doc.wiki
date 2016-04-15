@@ -43,15 +43,18 @@ The immediate "competitor" of client id authentication is [OAuth v2 Client Crede
 The Developer provides the client id in the HTTP request, either as a request header or a query parameter in the URL. Note the exact naming of the parameter.
 
 - Header:<br/> 
-    <pre>GET /misc/v1/shops/openinghours
+    <pre>GET /misc/v1/shops/openinghours HTTP/1.1
+    Host: api.swisscom.com
+    ....
     client_id: Q1H7lNJTEtBaWKb8k5cy4UrFPv03mnYC</pre>
 
 - Querystring: <br/>
     <pre>GET /misc/v1/shops/openinghours?client_id=IVR89mLQOkG7PyA6Kpn5xjBZdreSbsYF</pre>
 
 for example in a [cUrl](./using.html) command, you would write:
-```curl -H "client_id:4HP1hgSwd6Iv9xpE7MClyWKsuf532oae" https://api.swisscom.com/misc/v1/shops/openinghours```
-```curl https://api.swisscom.com/misc/v1/shops/openinghours?client_id=WbGN21jg5tY8RsF0XfTwydCkOuDBpEPS```
+<pre>curl -H "client_id:4HP1hgSwd6Iv9xpE7MClyWKsuf532oae" https://api.swisscom.com/misc/v1/shops/openinghours</pre>
+or
+<pre>curl https://api.swisscom.com/misc/v1/shops/openinghours?client_id=WbGN21jg5tY8RsF0XfTwydCkOuDBpEPS</pre>
 
 or a little more elaborate in a POST:
 ```
@@ -67,7 +70,7 @@ There are two options.
 - You can [contact us](./onboarding.html) for all other APIs while we're working to get those services onto the application cloud.
 
 ### Your API does not allow client id authentication
-In fact, the majority of our APIs doesn't support client id authentication, for the reasons mentioned earlier. The documentation of each API will tell you, which is which. Just [contact us](./onboarding.html) to get an equivalent OAuth v2 method of accessing the API. 
+In fact, the majority of our APIs doesn't support client id authentication, due to the disadvantages mentioned earlier. The documentation of each API will tell you, which is which. Just [contact us](./onboarding.html) to get an equivalent OAuth v2 method of accessing the API. 
 
 ### My client id is apparently unknown/missing or not authorised
 You get a 401 response as follows. 
