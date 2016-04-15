@@ -30,9 +30,9 @@ Use this result for the authorization in step 2.
 
 Open you terminal and type
 
-<pre class="terminal>
+```JSON
 curl -ik X POST "https://consent.swisscom.com/o/oauth2/token" -H "Authorization: Basic %YOUR_CLIENT_ID%:%YOUR_CLIENT_ID_SECRET%(As BASE64)" -d "grant_type=client_credentials"
-</pre>
+```JSON
 
 Use the result of step 1 to replace %YOUR_CLIENT_ID%:%YOUR_CLIENT_ID_SECRET%(As BASE64)
 
