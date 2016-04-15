@@ -1,8 +1,8 @@
 ## Contacting us
 You can contact Swisscom's API team in two different ways.
 
-* ___Technical questions___: are taken _exclusively_ on stackoverflow.com, using the `#swisscomdev` hashtag. We monitor that topic and will try to respond as instantly as we can.
-* ___API onboarding___: please contact us on our [Contact page](https://api-developer.swisscom.com/contact) if you would like to get credentials for a new API, or modify existing access. <br/> For the record, we reserve the right to anonymize and then re-post technical questions onto stackoverflow and answer them there. That way we want to foster a more common knowledge base for everyone's benefit.
+* ___Technical questions___: are taken _exclusively_ on [stackoverflow.com](http://stackoverflow.com/questions/tagged/swisscomdev), using the `#swisscomdev` hashtag. We monitor that topic and will try to respond as instantly as we can.
+* ___API onboarding___: please contact us on our [Contact page](https://api-developer.swisscom.com/contact) if you would like to get credentials for a new API, or modify existing access. <br/> For the record, we reserve the right to anonymize and then re-post technical questions onto [stackoverflow.com](http://stackoverflow.com/questions/tagged/swisscomdev) and answer them there. That way we want to foster a more common knowledge base for everyone's benefit.
 
 When requesting a new API developer account, please be sure to include:
 
