@@ -30,9 +30,9 @@ Use this result for the authorization in step 2.
 
 Open you terminal and type
 
-```JSON
+```
 curl -ik X POST "https://consent.swisscom.com/o/oauth2/token" -H "Authorization: Basic %YOUR_CLIENT_ID%:%YOUR_CLIENT_ID_SECRET%(As BASE64)" -d "grant_type=client_credentials"
-```JSON
+```
 
 Use the result of step 1 to replace %YOUR_CLIENT_ID%:%YOUR_CLIENT_ID_SECRET%(As BASE64)
 
@@ -51,6 +51,6 @@ Response Payload:
 
 As example: Voice Voip Numbers as a curl call
 
-<pre class="terminal>
+```
 curl -ik  -H "Authorization: Bearer KASDFHDASHFSASHAS_DHAISDHFSAIDS" -X GET "https://api.swisscom.com/voice/v1/voip/me/numbers"
-</pre>
+```
