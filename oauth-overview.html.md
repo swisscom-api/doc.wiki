@@ -20,12 +20,13 @@ More information you can read at <a href="http://oauth.net/2/" target="_blank">O
 
 If you are already familiar with OAuth, then all you really need to know about are the two authentication endpoints: 
 
-* <a href="https://consent.swisscom.com/c/oauth2/oauth" target="_blank">authorization endpoint</a> 
-* <a href="https://consent.swisscom.com/o/oauth2/token" target="_blank">token request endpoint</a> 
+* Our <a href="https://consent.swisscom.com/c/oauth2/oauth" target="_blank">authorization endpoint</a> ```https://consent.swisscom.com/c/oauth2/oauth```
+* <a href="https://consent.swisscom.com/o/oauth2/token" target="_blank">token request endpoint</a> ```https://consent.swisscom.com/o/oauth2/token``` 
 
-Before you begin to use an application, you will need a client id, redirect URI, and a client secret key. These details will be used to authenticate your application and verify that the API calls being made are valid.
+### Getting access
+Before you begin, you will need to [contact us](./onboarding.html) to obtain a client id and a client secret key. Also, we will need to know what API you wish to use and where your application will want to redirect back, when your user has successfully authenticated.
 
-There are 3 ways to obtain an access token.
+Our OAuth API implements three authentication methods. 
 
 ### Authorization Code
 
