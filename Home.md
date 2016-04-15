@@ -5,8 +5,8 @@ Welcome to the documentation of the Swisscom RESTful API services for Messaging 
 Starting from here, we provide you with links to the following information.
 
 * Product Overviews
-    * [Smart SMS Description](./smart-messaging.html)
-    * [Voice VoIP Suite Description](./voice-suite.html)
+    * [Messaging API](./messaging-rbb.html)
+    * [Voice API](./voip-rbb.html) 
 * Guides and Tutorials
     * [The what, why and how on Swisscom's RESTful APIs](./what-is.html) 
     * [What is REST](./rest-overview.html)
