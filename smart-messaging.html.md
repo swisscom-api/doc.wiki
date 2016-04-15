@@ -293,7 +293,7 @@ If you need updates about the SMS state (e.g. SMS was received). You can set the
 <pre class="terminal">
 curl -ik -H "Content-Type: application/json" -H "client_id:%YOUR_CLIENT_ID%" -X POST "https://api.swisscom.com/messaging/v1/sms" -d "{\"to\": \"+417xxxxxxxx\", \"from\": \"Swisscom\", \"text\": \"hello world\", \"callbackUrl\": \"http://mydomain.net/notification\"}"
 </pre>
-
+ 
 ### Token Validation
 
 If you want to verify the mobile number of a customer, you can simple send a SMS token with this request:
