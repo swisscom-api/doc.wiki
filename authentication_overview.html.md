@@ -7,7 +7,7 @@ All of our APIs require authentication. Depending on the use case, we offer diff
 * What level of security is required?
 * How complex may the integration be.
 
-The first three criteria are assessed by Swisscom, based on the user of the API (i.e. you) and the exact application that wants to use the API.
+The first three criteria are assessed by Swisscom, based on the user of the API (i.e. you) and your application that wants to use the API.
 
 In a nutshell, here's how the scenarios compare.
 
@@ -18,6 +18,7 @@ In a nutshell, here's how the scenarios compare.
 | OAuth: implicit            | Yes         | Yes              | Low      | Medium     | B2C              |
 | OAuth: authorization code  | Yes         | Yes              | High     | Complex    | B2B2C            |
 
+Which of these methods apply for your specific API, is determined by the API and how we've configured your application's access.
 
 
 ### Further reading
