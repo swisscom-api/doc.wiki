@@ -19,6 +19,9 @@ Get provider details for a given short ID
 
 ##### Response
 Example:
+
+`https://api.swisscom.com/messaging/v1/shortname/shortids/50051`
+
 ```JSON
 {
    "id":1270,
@@ -43,3 +46,54 @@ Example:
 ##### Error Responses
 
 [400](./error-response-codes#400), [401](./error-response-codes#401), [403](./error-response-codes#403), [404](./error-response-codes#404), [405](./error-response-codes#405), [406](./error-response-codes#406), [429](./error-response-codes#429), [500](./error-response-codes#500), [503](./error-response-codes#503)
+
+
+#### <a name='get_provider'>GET /messaging/v1/shortname/providers/{providerName}</a>
+Get all short numbers of a given provider.
+
+##### Request
+
+###### Headers
+
+* client_id (Id to authenticate client)
+* Accept (application/json)
+* providerName (Name of the service provider to search on. Use '%' as wildcard character and be sure to url-encode it (%37); part of URI)
+
+##### Response
+Example:
+
+`https://api.swisscom.com/messaging/v1/shortname/providers/Mondia%20Media%37`
+
+
+```JSON
+[
+   {
+      "name": "Mondia Media Group GmbH",
+      "address1": "Kehrwieder 8",
+      "address2": null,
+      "zip": "20457",
+      "city": "Hamburg",
+      "shortids": 
+      [
+         "50051"
+      ]
+   },
+   {
+      "name": "Mondia Media Group GmbH",
+      "address1": null,
+      "address2": null,
+      "zip": "",
+      "city": null,
+      "shortids": 
+      [
+         "SG",
+         "SGR01"
+      ]
+   }
+]
+```
+
+##### Error Responses
+
+[400](./error-response-codes#400), [401](./error-response-codes#401), [403](./error-response-codes#403), [404](./error-response-codes#404), [405](./error-response-codes#405), [406](./error-response-codes#406), [429](./error-response-codes#429), [500](./error-response-codes#500), [503](./error-response-codes#503)
+
