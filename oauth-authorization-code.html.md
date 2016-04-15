@@ -96,6 +96,8 @@ You now call the URL:<br>
 https://consent.swisscom.com/o/oauth2/token?grant_type=authorization_code&code=5du16Pu6&redirect_uri=..... 
 ```
 
+Notice, that strictly speaking you wouldn't need a redirect_uri here. However, we validate that URL against the so-called "Callback URL" that we configured on our end, hampering attempts to hijack the authcode.
+
 ##### Obtain the token
 Get the token from the response
 
@@ -121,7 +123,9 @@ The user will then be sent to the login screen and consent page as shown above. 
 
 ```http://localhost/getToken.php?code=...&scope=.....```
 
-This resource must implement swapping the authcode for a token.
+If you have a critical dependency on the information for which you need the user's consent, then you may want to store the value of the "&scope=" parameter at this point.
+
+Proceed now, by swapping the authcode for a token.
 
 Example in PHP:
 <pre>
@@ -148,7 +152,8 @@ $_SESSION["access_token"] = json_decode($response, true)["access_token"];
 
 </pre>
 
-The access_token is all you need going forward.
+The access_token is what you need going forward.
+
 
 #### 6) Now you are ready to call an API that needs an OAuth Token
 
