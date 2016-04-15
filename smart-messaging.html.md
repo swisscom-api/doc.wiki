@@ -82,7 +82,7 @@ no content
 
 ##### Error Responses
 
-[400](#400), [401](#401), [403](#403), [404](#404), [405](#405), [406](#406), [429](#429), [500](#500), [503](#503)
+[400](./error-response-codes#400), [401](./error-response-codes#401), [403](./error-response-codes#403), [404](./error-response-codes#404), [405](./error-response-codes#405), [406](./error-response-codes#406), [429](./error-response-codes#429), [500](./error-response-codes#500), [503](./error-response-codes#503)
 
 ### <a id='/messaging/v1/sms/{messageId}'></a> /messaging/v1/sms/{messageId}
 
@@ -137,7 +137,7 @@ Get Status information for an SMS
 
 ##### Error Responses
 
-[401](#401), [403](#403), [404](#404), [405](#405), [500](#500), [503](#503)
+[401](./error-response-codes#401), [403](./error-response-codes#403), [404](./error-response-codes#404), [405](./error-response-codes#405), [500](./error-response-codes#500), [503](./error-response-codes#503)
 
 ### <a name="post_tokenvalidation" id='/messaging/v1/tokenvalidation'></a> /messaging/v1/tokenvalidation
 
@@ -216,7 +216,7 @@ no content
 
 ##### Error Responses
 
-[400](#400), [401](#401), [403](#403), [404](#404), [405](#405), [406](#406), [429](#429), [500](#500), [503](#503)
+[400](./error-response-codes#400), [401](./error-response-codes#401), [403](./error-response-codes#403), [404](./error-response-codes#404), [405](./error-response-codes#405), [406](./error-response-codes#406), [429](./error-response-codes#429), [500](./error-response-codes#500), [503](./error-response-codes#503)
 
 ### <a name='get_tokenvalidation' id='/messaging/v1/tokenvalidation/{msisdn}/{token}'></a> /messaging/v1/tokenvalidation/{msisdn}/{token}
 
@@ -267,154 +267,16 @@ Validate the token sent to the MSISDN number by the *Send SMS Token* call. This 
 
 ##### Error Responses
 
-[400](#400), [401](#401), [403](#403), [404](#404), [405](#405), [406](#406),  [500](#500), [503](#503)
+[400](./error-response-codes#400), [401](./error-response-codes#401), [403](./error-response-codes#403), [404](./error-response-codes#404), [405](./error-response-codes#405), [406](./error-response-codes#406),  [500](./error-response-codes#500), [503](./error-response-codes#503)
 
-## <a id='error-handling'></a> Error Handling
-
-### Error Response Schema
-
-```JSON
-{
-  "$schema": "http://json-schema.org/draft-03/schema",
-  "type": "object" ,
-  "properties": {
-    "uuid": {
-      "description": "The UUID of the client software",
-      "type": "string",
-      "required": false
-    },
-    "status": {
-      "description": "The http status code, e.g. 400",
-      "type": "string",
-      "required": true
-    },
-    "code": {
-      "description": "The error code, e.g. INVALID_PARAMETER",
-      "type": "string",
-      "required": true
-    },
-    "message": {
-      "description": "The error message",
-      "type": "string",
-      "required": true
-    },
-    "detail": {
-      "description": "The error detail",
-      "type": "string",
-      "required": false
-    }
-  }
-}
-```
-
-### Error Response Examples
-
-#### <a id='400'></a> 400 (Bad Request. Invalid request.)
-
-```JSON
-{
-  "status": "400",
-  "code": "INVALID_REQUEST",
-  "message": "The request could not be understood due to malformed syntax. Correct the request syntax and try again.",
-  "detail": ""
-}
-```
-
-#### <a id='401'></a> 401 (Unauthorized. No permission to resource or invalid api key.)
-
-```JSON
-{
-  "status": "401",
-  "code": "INVALID_AUTHENTICATION_CREDENTIALS",
-  "message": "Authentication credentials missing or incorrect. Check that you are using the correct authentication method and that you have permission to the given resource and your app key is approved.",
-  "detail": ""
-}
-```
-
-#### <a id='403'></a> 403 (Forbidden. No permission for requested resource.)
-
-```JSON
-{
-  "status": "403",
-  "code": "FORBIDDEN_RESOURCE",
-  "message": "The server understood the request, but is refusing to fulfill it. Check that you have permission to the given resource.",
-  "detail": ""
-}
-```
-
-#### <a id='404'></a> 404 (Not Found. The server has not found anything matching the Request-URI.)
-
-```JSON
-{
-  "status": "404",
-  "code": "INVALID_REQUEST_RESOURCE",
-  "message": "The requested resource does not exist. Verify that the resource URI is correctly spelled.",
-  "detail": ""
-}
-```
-
-#### <a id='405'></a> 405 (Method Not Allowed. The resource is not accessible via the given method. For example, the client sent a POST request to a resource that only implements GET.)
-
-```JSON
-{
-  "status": "405",
-  "code": "INVALID_REQUEST_METHOD",
-  "message": "The resource is not accessible via the given method. Check the documentation or the Allow header for allowed methods.",
-  "detail": ""
-}
-```
-
-#### <a id='406'></a> 406 (Invalid Header Accept. The provided Accept-type is not equal the accepted. E.g. application/zip instead of text/json.)
-
-```JSON
-{
-  "status": "406",
-  "code": "INVALID_HEADER_ACCEPT",
-  "message": "The requested resource is only capable of generating content not acceptable according to the Accept headers sent in the request. Make sure the request has an Accept header with a media type supported by the API. Check the developer portal for supported media types.",
-  "detail": ""
-}
-```
-
-#### <a id='429'></a> 429 (Too Many Requests. Quota for this service has been exhausted. Message must contain further details.)
-
-```JSON
-{
-  "status": "429",
-  "code": "EXPIRED_QUOTA",
-  "message": "Your quota for this service has been exhausted. Try again later or contact support at developer-support@swisscom.com.",
-  "detail": ""
-}
-```
-
-#### <a id='500'></a> 500 (Internal Server Error. Server is misconfigured, or generic error message.)
-
-```JSON
-{
-  "status": "500",
-  "code": "INTERNAL_SERVER_ERROR",
-  "message": "The server encountered an unexpected condition which prevented it from fulfilling the request. Try again later or contact support at developer-support@swisscom.com.",
-  "detail": ""
-}
-```
-
-#### <a id='503'></a> 503 (Service Unavailable. The server is currently unable to handle the request due to temporary overloading or maintenance. Typically back-end is unavailable.)
-
-```JSON
-{
-  "status": "503",
-  "code": "UNAVAILABLE_SERVICE",
-  "message": "The server is currently unable to handle the request due to temporary overloading or maintenance. Try again later or contact support at developer-support@swisscom.com.",
-  "detail": ""
-}
-```
-
-## <a id='authentication'></a> ClientId Authentication
-
-The SmartSms API requires ClientId authentication. The ClientId is part of the DevPortal ServiceKey, which are available after you booked the SmartSms service. For a valid authentication, you have to set the ClientId as HTTP header `client_id`. See also examples for details.
 
 ## <a id='examples'></a> Examples
 
+### About cUrl
 You can quickly make calls to the Swisscom APIs using [cURL](https://curl.haxx.se) in the command line. If you have not already installed cURL, use the [cURL Download Wizard](https://curl.haxx.se/dlwiz/?type=bin) to get the correct binary.
+
+### About client id
+The SmartSms API requires client Id authentication only. [See our tutorial for details](./clientid-overview.html) and in particular the description of [where to find the client id in Swisscom application cloud's developer console](./clientid-where-to-find.html) 
 
 ### Sending SMS
 
