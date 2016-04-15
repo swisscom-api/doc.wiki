@@ -17,49 +17,54 @@ If you are already familiar with OAuth, then all you really need to know about a
 
 Before you begin to use an application, you will need a client id, redirect URI, and a client secret key. These details will be used to authenticate your application and verify that the API calls being made are valid.
 
-There are 3 ways to obtain an access token, which can be used instead of a client_id/API key, namely:
+There are 3 ways to obtain an access token.
 
-### Authorization Code (3-legged)
+### Authorization Code
 
-* Safest one
+* This is the safest method in terms of protecting your customer's confidential information
 
-* Able to authenticate both app and user
+* This method authenticates first your application and then your user
 
-* Allows to obtain a long-lived access token renewed with a refresh token
+* You can obtain a long-lived access token which can furthermore be renewed with a refresh token
 
-* Access and refresh token never reach the end user (stays at the web server)
+* The access token and refresh token never reach the end user (stays at the web server), thus protecting your access from unauthorized use. You could for example store these tokens in your user's client session.
 
-### Client Credentials (2-legged)
+### Implicit
 
-* Used when the client has been developed by the same authority as the authorization server
+* Implicit oauth is used for situations where no server is available to store the individual token, typically mobile apps or web clients that implement their logic with JavaScript
 
-* For scenarios in which authenticating the end user is not required.
+* Implicit OAuth only authenticates the user. The necessary credentials must be stored with the app on the user's client device (mobile app, hardcoded Javascript etc.) and are hence considered unsafe.
 
-* Able to authenticate the app (no user authorization).
+* Also the access token itself is stored on the client and can be compromised, e.g. through injected javascript, sniffing traffic (ajax calls) or other means of attack.
 
-### Implicit (2-legged)
+* There are no refresh tokens for Implicit OAuth
 
-* For browser-based or mobile apps, typically running JavaScript
+In a nutshell: implicit OAuth is only considered if no other type of authorization is available. It is the least secure because the access token is exposed (and therefore vulnerable) on the client side.
 
-* Able to authenticate the User only (not the app! any app could use the token => insecure)
+### Client Credentials
 
-* Browser (or mobile app) receives access token, not the app server
+* Client Credentials is considered only for server-to-server (e.g. B2B) integration, where
+    <ol type="a">
+<li>authentication of the user is not possible, because no customer data is involved or no user is actively part of the process, and/or
+<li>the integrating partner is considered trusted. Notably when the client has been developed by the same authority as the authorization server
+</ol>
 
-* No refresh token granted (because it's less secure)
+* Client Credentials effectively only authenticates the app. There is no secured identity information of a user.
 
-* Attention! This type of authorization should only be used if no other type of authorization is available. It is the least secure because the access token is exposed (and therefore vulnerable) on the client side.
 
 ##  How do i use it?
 
-* Authorization Code: First, you need an authorization code ```c/oauth2/auth``` before you can call the GET access token method. See the **[OAuth Authorization Code Tutorial](./oauth-authorization-code.html)** and learn how to get an authorization code and how to use it.
+A detailed description of each OAuth method is provided in the respective tutorial page. Here are some of the headlines.
 
-* Client Credetials: Call the GET access token method directly. No code is needed. It is important to use ```grant_type=client_credentials```. Have look at the **[OAuth Client Credential Tutorial](./oauth-client-credentails.html)**.
+* Authorization Code: First, you need an authorization code ```/c/oauth2/auth``` before you can call the GET access token method. See the **[OAuth Authorization Code Tutorial](./oauth-authorization-code.html)** and learn how to get an authorization code and how to use it.
+
+* Client Credentials: Call the GET access token method directly. No code is needed. It is important to use ```grant_type=client_credentials```. Have look at the **[OAuth Client Credential Tutorial](./oauth-client-credentails.html)**.
 
 * Implicit: Use the ```c/oauth2/auth``` method like to get the authorization code, except the response_type has changed to response_type=token (instead of response_type=code). See the **[OAuth Implict Tutorial](./oauth-implicit.html)**  and learn how to use this method. The access token will be returned in the redirect URL directly.
   
 ![OAuth grand types description](img/oauth10.png)
 
-The POST method token with grant_type=refresh_token has to be used, if the time to live of the access token has been expired. 
+The POST method token with grant_type=refresh_token has to be used, if the time to live of the access token has expired. 
 TTL (default):
 
 * access_token: 1209600000ms (14 days)
@@ -71,9 +76,10 @@ Sometimes an access token has to be revoked. In this case use the GET method rev
 
 ##  <a id='OAuth_API'></a> OAuth API documentation (<a href="https://consent.swisscom.com/" target="_blank">https://consent.swisscom.com/</a>)
 
+The OAuth API specification in detail.
+
 ---
 
-### /c/oauth2
 
 #### /c/oauth2/auth
 Used to obtain the authorization codes (OAuth 3-legged) or the access token (implicit 2-legged)
